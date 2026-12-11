@@ -7,6 +7,16 @@
       "matchFileNames": ["server/package.json"],
       "matchPackageNames": ["vitest"],
       "allowedVersions": "<5"
+    },
+    {
+      "description": "@cloudflare/vitest-pool-workers 0.23.0 imports getNodeCompat from miniflare, which stable miniflare 5 (5.20261207.0+) no longer exports, so the pool's miniflare override stays pinned to 5.20260930.0-alpha. Unpin once a pool release supports stable miniflare 5: drop this rule and the vitest-pool-workers note below, and set the override to wrangler's miniflare version.",
+      "matchPackageNames": ["miniflare"],
+      "enabled": false
+    },
+    {
+      "description": "Reminder to unpin miniflare, shown on every vitest-pool-workers update PR.",
+      "matchPackageNames": ["@cloudflare/vitest-pool-workers"],
+      "prBodyNotes": ["**miniflare is pinned** to `5.20260930.0-alpha` in the root `overrides` because pool 0.23.0 needs `getNodeCompat`, which stable miniflare 5 removed. If this release works with stable miniflare 5, unpin it in this PR: set the override to wrangler's miniflare version and remove the two miniflare rules in `renovate.json`."]
     }
   ]
 }
