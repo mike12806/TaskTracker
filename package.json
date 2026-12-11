@@ -9,7 +9,7 @@
   "overrides": {
     "esbuild": "0.28.2",
     "@cloudflare/vitest-pool-workers": {
-      "miniflare": "5.20260930.0-alpha",
+      "miniflare": "5.20261207.0",
       "wrangler": "4.172.0"
     }
   },
