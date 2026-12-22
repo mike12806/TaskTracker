@@ -1,22 +1,50 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>mike12806/renovate-config", "github>mike12806/renovate-config:pinned"],
+  "extends": [
+    "github>mike12806/renovate-config",
+    "github>mike12806/renovate-config:pinned"
+  ],
   "packageRules": [
     {
       "description": "The server's tests run inside workerd through @cloudflare/vitest-pool-workers, which peers on vitest ^4 — vitest 5 there fails every test file at pool startup. Drop this rule once the pool ships vitest 5 support.",
-      "matchFileNames": ["server/package.json"],
-      "matchPackageNames": ["vitest"],
+      "matchFileNames": [
+        "server/package.json"
+      ],
+      "matchPackageNames": [
+        "vitest"
+      ],
       "allowedVersions": "<5"
     },
     {
       "description": "@cloudflare/vitest-pool-workers 0.23.0 imports getNodeCompat from miniflare, which stable miniflare 5 (5.20261207.0+) no longer exports, so the pool's miniflare override stays pinned to 5.20260930.0-alpha. Unpin once a pool release supports stable miniflare 5: drop this rule and the vitest-pool-workers note below, and set the override to wrangler's miniflare version.",
-      "matchPackageNames": ["miniflare"],
+      "matchPackageNames": [
+        "miniflare"
+      ],
       "enabled": false
     },
     {
       "description": "Reminder to unpin miniflare, shown on every vitest-pool-workers update PR.",
-      "matchPackageNames": ["@cloudflare/vitest-pool-workers"],
-      "prBodyNotes": ["**miniflare is pinned** to `5.20260930.0-alpha` in the root `overrides` because pool 0.23.0 needs `getNodeCompat`, which stable miniflare 5 removed. If this release works with stable miniflare 5, unpin it in this PR: set the override to wrangler's miniflare version and remove the two miniflare rules in `renovate.json`."]
+      "matchPackageNames": [
+        "@cloudflare/vitest-pool-workers"
+      ],
+      "prBodyNotes": [
+        "**miniflare is pinned** to `5.20260930.0-alpha` in the root `overrides` because pool 0.23.0 needs `getNodeCompat`, which stable miniflare 5 removed. If this release works with stable miniflare 5, unpin it in this PR: set the override to wrangler's miniflare version and remove the two miniflare rules in `renovate.json`."
+      ]
+    },
+    {
+      "description": "npm overrides for vulnerable transitive packages: Renovate deletes the package's lockfile entry and npm does not add it back, so the update ships a lockfile without the package (npmInstallTwice does not help). Update these by hand: edit the override, then run `npm update <package> --package-lock-only`. Dependabot alerts still cover them.",
+      "matchDepTypes": [
+        "overrides"
+      ],
+      "matchPackageNames": [
+        "glob",
+        "minimatch",
+        "sharp",
+        "undici",
+        "ws",
+        "zod"
+      ],
+      "enabled": false
     }
   ]
 }
