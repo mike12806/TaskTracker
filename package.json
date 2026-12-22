@@ -16,7 +16,7 @@
         "ws": "8.23.1"
       },
       "wrangler": "4.176.0",
-      "zod": "4.6.6"
+      "zod": "4.6.7"
     },
     "workbox-build": {
       "glob": {
