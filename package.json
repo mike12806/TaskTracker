@@ -15,7 +15,7 @@
         "undici": "8.14.1",
         "ws": "8.23.4"
       },
-      "wrangler": "4.176.1",
+      "wrangler": "4.176.2",
       "zod": "4.6.7"
     },
     "workbox-build": {
