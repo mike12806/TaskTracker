@@ -15,7 +15,7 @@
     "db:migrate": "wrangler d1 migrations apply task-tracker-db --local"
   },
   "dependencies": {
-    "hono": "5.0.4"
+    "hono": "5.0.5"
   },
   "devDependencies": {
     "@cloudflare/vitest-pool-workers": "0.23.0",
