@@ -54,7 +54,7 @@ jobs:
       # reached over the tailnet as tag:ci-vault with no stored secret. Runs
       # before npm and leaves the tailnet before any build code runs.
       - name: Read secrets from Vault
-        uses: mike12806/public-jobs/.github/actions/vault-secrets@86a262d10a141ea5c9628ed635ca8714e8a5024c # main
+        uses: mike12806/public-jobs/.github/actions/vault-secrets@4a4ba6edbf9ad9d454eec4f0af8e2aa22e1db568 # main
         with:
           role: tasktracker-deploy
           hostname: github-tasktracker-deploy
